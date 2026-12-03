@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+
+    <!-- Library version under test. Override with: dotnet test -p:PstVersion=2.0.200 -->
+    <PstVersion Condition="'$(PstVersion)' == ''">2.0.340</PstVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Cap the GC heap at 1 GB so the runaway parse fails fast with OutOfMemoryException
+         instead of eating all the memory on the machine or CI runner. -->
+    <RuntimeHostConfigurationOption Include="System.GC.HeapHardLimit" Value="0x40000000" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Independentsoft.Pst" Version="$(PstVersion)" />
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="data/oom-issue.zip" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
